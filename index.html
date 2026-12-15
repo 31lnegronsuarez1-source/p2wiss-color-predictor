@@ -1,38 +1,59 @@
+
 <!doctype html>
 <html lang="en">
-<head><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>p2wiss color predictor</title>
+<title>P2WISS — Color Predictor</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-*{box-sizing:border-box}body{margin:0;background:#10131b;color:#f6f7fb;min-height:100vh;padding:22px;display:grid;place-items:start center}
+*{box-sizing:border-box}
+body{margin:0;background:#10131b;color:#f6f7fb;min-height:100vh;padding:22px;display:grid;place-items:start center}
 main{width:min(100%,620px);background:#1a2030;border:1px solid #30394d;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0006}
-h1{text-align:center;margin:0 0 5px;font-size:1.8rem}.intro{text-align:center;color:#aeb8cb;margin:0 0 20px}
+h1{text-align:center;margin:0 0 5px;font-size:1.8rem}
+.intro{text-align:center;color:#aeb8cb;margin:0 0 20px}
 .colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 button{font:inherit;font-weight:800;border:0;border-radius:13px;cursor:pointer;min-height:66px;padding:10px;color:#111}
-button:active{transform:scale(.97)}.color{display:flex;align-items:center;justify-content:center;gap:8px}
+button:active{transform:scale(.97)}
+.color{display:flex;align-items:center;justify-content:center;gap:8px}
 .swatch{width:20px;height:20px;border-radius:50%;border:2px solid #0002}
 .red{background:#ff737d}.blue{background:#65adff}.green{background:#60d9a0}.yellow{background:#ffda68}.purple{background:#bd98ff}.orange{background:#ffa263}
 .panel{background:#111725;border:1px solid #30394d;border-radius:15px;padding:15px;margin-top:17px}
-.panel h2{font-size:1rem;margin:0 0 10px}.muted{color:#aeb8cb;font-size:.88rem}
+.panel h2{font-size:1rem;margin:0 0 10px}
+.muted{color:#aeb8cb;font-size:.88rem}
 #sequence{display:flex;flex-wrap:wrap;gap:7px;min-height:38px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:6px 10px;font-size:.83rem;font-weight:750;color:#111}
 .pill i{width:10px;height:10px;border-radius:50%;background:#1114}
-.actions{display:flex;gap:9px;margin-top:12px}.actions button{min-height:42px;flex:1;background:#30394d;color:#f5f7fb}.actions .undo{background:#39445b}
+.actions{display:flex;gap:9px;margin-top:12px}
+.actions button{min-height:42px;flex:1;background:#30394d;color:#f5f7fb}
+.actions .undo{background:#39445b}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:#202a3d;border-radius:11px;padding:10px;text-align:center}.stat b{display:block;font-size:1.1rem}.stat span{font-size:.78rem;color:#b4bfd2}
-.bars{display:grid;gap:9px}.barrow{display:grid;grid-template-columns:75px 1fr 28px;gap:8px;align-items:center;font-size:.85rem}
-.track{height:10px;background:#30394d;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px}
-#insights{display:grid;gap:8px}.insight{background:#202a3d;padding:10px 12px;border-radius:10px;color:#dbe2ef;font-size:.9rem}
-#guess{font-size:1.2rem;font-weight:850}.empty{color:#9eabc1;font-size:.9rem}
+.stat{background:#202a3d;border-radius:11px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.1rem}
+.stat span{font-size:.78rem;color:#b4bfd2}
+.bars{display:grid;gap:9px}
+.barrow{display:grid;grid-template-columns:75px 1fr 28px;gap:8px;align-items:center;font-size:.85rem}
+.track{height:10px;background:#30394d;border-radius:20px;overflow:hidden}
+.fill{height:100%;border-radius:20px}
+#insights{display:grid;gap:8px}
+.insight{background:#202a3d;padding:10px 12px;border-radius:10px;color:#dbe2ef;font-size:.9rem}
+#guess{font-size:1.2rem;font-weight:850}
+.empty{color:#9eabc1;font-size:.9rem}
 footer{text-align:center;color:#8996ad;font-size:.78rem;margin-top:16px}
-@media(max-width:420px){main{padding:16px}.colors{gap:7px}.color{font-size:.82rem;min-height:60px}.stats{gap:5px}.stat{padding:8px 4px}}
+@media(max-width:420px){
+main{padding:16px}.colors{gap:7px}
+.color{font-size:.82rem;min-height:60px}
+.stats{gap:5px}.stat{padding:8px 4px}
+}
 </style>
 </head>
-<body><main>
-<h1>🎲 p2wiss color predictor</h1>
+<body>
+<main>
+<h1>🎲 P2WISS COLOR PREDICTOR</h1>
 <p class="intro">Tap the color every time it hits. It gets added to your history.</p>
+
 <div class="colors" id="colors">
 <button class="color red" data-c="Red"><i class="swatch"></i>RED</button>
 <button class="color blue" data-c="Blue"><i class="swatch"></i>BLUE</button>
@@ -41,11 +62,16 @@ footer{text-align:center;color:#8996ad;font-size:.78rem;margin-top:16px}
 <button class="color purple" data-c="Purple"><i class="swatch"></i>PURPLE</button>
 <button class="color orange" data-c="Orange"><i class="swatch"></i>ORANGE</button>
 </div>
+
 <section class="panel">
 <h2>Color history <span class="muted" id="total">(0 hits)</span></h2>
 <div id="sequence"><span class="empty">Your hits will show up here in order.</span></div>
-<div class="actions"><button class="undo" id="undo">UNDO LAST</button><button id="clear">CLEAR HISTORY</button></div>
+<div class="actions">
+<button class="undo" id="undo">UNDO LAST</button>
+<button id="clear">CLEAR HISTORY</button>
+</div>
 </section>
+
 <section class="panel">
 <h2>Color patterns</h2>
 <div class="stats">
@@ -55,17 +81,21 @@ footer{text-align:center;color:#8996ad;font-size:.78rem;margin-top:16px}
 </div>
 <div class="bars" id="bars" style="margin-top:15px"></div>
 </section>
+
 <section class="panel">
 <h2>Pattern clues</h2>
 <div id="insights"><div class="empty">Add some hits to start finding patterns.</div></div>
 </section>
+
 <section class="panel">
 <h2>Next color guess</h2>
 <div id="guess">Need more results</div>
 <p class="muted" id="guessWhy">Add at least a few hits. Guesses are based on your history, not guaranteed outcomes.</p>
 </section>
+
 <footer>Your history stays in this browser on this device. Random rolls can still be unpredictable.</footer>
 </main>
+
 <script>
 (()=>{
 const names=['Red','Blue','Green','Yellow','Purple','Orange'];
@@ -74,48 +104,86 @@ const colors={Red:'#ff737d',Blue:'#65adff',Green:'#60d9a0',Yellow:'#ffda68',Purp
 let hits=[];
 try{hits=JSON.parse(localStorage.getItem('p2wissHits')||'[]').filter(x=>names.includes(x))}catch(e){}
 const $=id=>document.getElementById(id);
-function save(){try{localStorage.setItem('p2wissHits',JSON.stringify(hits))}catch(e){}}
-function render(){
- $('total').textContent=`(${hits.length} hits)`;
- $('sequence').innerHTML=hits.length?hits.map((c,i)=>`<span class="pill ${cls[c]}"><i></i>${i+1}. ${c}</span>`).join(''):'<span class="empty">Your hits will show up here in order.</span>';
- $('undo').disabled=!hits.length;$('undo').style.opacity=hits.length?1:.4;
- const counts=Object.fromEntries(names.map(n=>[n,hits.filter(x=>x===n).length]));
- const max=Math.max(0,...Object.values(counts));
- $('most').textContent=max?names.filter(n=>counts[n]===max).join(' / '):'—';
- let streak=0;if(hits.length){for(let i=hits.length-1;i>=0&&hits[i]===hits[hits.length-1];i--)streak++}
- $('streak').textContent=streak?`${hits[hits.length-1]} ×${streak}`:'—';
- $('repeat').textContent=hits.length>=2?(hits[hits.length-1]===hits[hits.length-2]?'Same color':'Different'):'—';
- $('bars').innerHTML=names.map(n=>`<div class="barrow"><span>${n}</span><div class="track"><div class="fill" style="width:${hits.length?counts[n]/hits.length*100:0}%;background:${colors[n]}"></div></div><b>${counts[n]}</b></div>`).join('');
- const clues=[];
- if(hits.length>=2){
-  const last=hits[hits.length-1],prev=hits[hits.length-2];
-  clues.push(`The latest hit was <b>${last}</b>. ${last===prev?'It repeated the previous color.':'It was different from the previous color.'}`);
-  if(streak>=2)clues.push(`<b>${last}</b> has appeared ${streak} times in a row.`);
- }
- if(hits.length>=6){
-  const recent=hits.slice(-6),unique=[...new Set(recent)];
-  clues.push(`In the last 6 hits, ${unique.length} different colors appeared.`);
-  const pairs={};for(let i=0;i<hits.length-1;i++){if(hits[i]===hits[hits.length-1])pairs[hits[i+1]]=(pairs[hits[i+1]]||0)+1}
-  const sorted=Object.entries(pairs).sort((a,b)=>b[1]-a[1]);
-  if(sorted.length)clues.push(`Previously, after ${hits[hits.length-1]}, ${sorted[0][0]} came next ${sorted[0][1]} time(s).`);
- }
- $('insights').innerHTML=clues.length?clues.map(x=>`<div class="insight">${x}</div>`).join():'<div class="empty">Add a few more hits and pattern clues will appear.</div>';
- // Estimate next color using transitions from the latest color; fall back to overall frequency.
- if(hits.length<5){$('guess').textContent='Need more results';$('guessWhy').textContent='Add at least 5 hits to get a history-based guess.'}
- else{
-  const last=hits[hits.length-1],nextCounts=Object.fromEntries(names.map(n=>[n,0]));
-  for(let i=0;i<hits.length-1;i++)if(hits[i]===last)nextCounts[hits[i+1]]++;
-  let best=names.slice().sort((a,b)=>nextCounts[b]-nextCounts[a])[0];
-  let reason='Based on what has followed the latest color in your history.';
-  if(nextCounts[best]===0){best=names.slice().sort((a,b)=>counts[b]-counts[a])[0];reason='No past follow-up for the latest color, so this uses your most frequent color.'}
-  $('guess').textContent=`${best} ${'●'}`;$('guess').style.color=colors[best];
-  $('guessWhy').textContent=`${reason} (${nextCounts[best]||counts[best]} past occurrence(s)). This is only a guess; random rolls have no guaranteed pattern.`;
- }
- save();
+
+function save(){
+try{localStorage.setItem('p2wissHits',JSON.stringify(hits))}catch(e){}
 }
-document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{hits.push(b.dataset.c);render()}));
+
+function render(){
+$('total').textContent=`(${hits.length} hits)`;
+$('sequence').innerHTML=hits.length
+?hits.map((c,i)=>`<span class="pill ${cls[c]}"><i></i>${i+1}. ${c}</span>`).join('')
+:'<span class="empty">Your hits will show up here in order.</span>';
+
+$('undo').disabled=!hits.length;
+$('undo').style.opacity=hits.length?1:.4;
+
+const counts=Object.fromEntries(names.map(n=>[n,hits.filter(x=>x===n).length]));
+const max=Math.max(0,...Object.values(counts));
+$('most').textContent=max?names.filter(n=>counts[n]===max).join(' / '):'—';
+
+let streak=0;
+if(hits.length){
+for(let i=hits.length-1;i>=0&&hits[i]===hits[hits.length-1];i--)streak++;
+}
+$('streak').textContent=streak?`${hits[hits.length-1]} ×${streak}`:'—';
+$('repeat').textContent=hits.length>=2?(hits[hits.length-1]===hits[hits.length-2]?'Same color':'Different'):'—';
+
+$('bars').innerHTML=names.map(n=>`
+<div class="barrow">
+<span>${n}</span>
+<div class="track"><div class="fill" style="width:${hits.length?counts[n]/hits.length*100:0}%;background:${colors[n]}"></div></div>
+<b>${counts[n]}</b>
+</div>`).join('');
+
+const clues=[];
+if(hits.length>=2){
+const last=hits[hits.length-1],prev=hits[hits.length-2];
+clues.push(`The latest hit was <b>${last}</b>. ${last===prev?'It repeated the previous color.':'It was different from the previous color.'}`);
+if(streak>=2)clues.push(`<b>${last}</b> has appeared ${streak} times in a row.`);
+}
+if(hits.length>=6){
+const recent=hits.slice(-6),unique=[...new Set(recent)];
+clues.push(`In the last 6 hits, ${unique.length} different colors appeared.`);
+const pairs={};
+for(let i=0;i<hits.length-1;i++){
+if(hits[i]===hits[hits.length-1])pairs[hits[i+1]]=(pairs[hits[i+1]]||0)+1;
+}
+const sorted=Object.entries(pairs).sort((a,b)=>b[1]-a[1]);
+if(sorted.length)clues.push(`Previously, after ${hits[hits.length-1]}, ${sorted[0][0]} came next ${sorted[0][1]} time(s).`);
+}
+$('insights').innerHTML=clues.length?clues.map(x=>`<div class="insight">${x}</div>`).join(''):'<div class="empty">Add a few more hits and pattern clues will appear.</div>';
+
+if(hits.length<5){
+$('guess').textContent='Need more results';
+$('guess').style.color='';
+$('guessWhy').textContent='Add at least 5 hits to get a history-based guess.';
+}else{
+const last=hits[hits.length-1];
+const nextCounts=Object.fromEntries(names.map(n=>[n,0]));
+for(let i=0;i<hits.length-1;i++)if(hits[i]===last)nextCounts[hits[i+1]]++;
+let best=names.slice().sort((a,b)=>nextCounts[b]-nextCounts[a])[0];
+let reason='Based on what has followed the latest color in your history.';
+if(nextCounts[best]===0){
+best=names.slice().sort((a,b)=>counts[b]-counts[a])[0];
+reason='No past follow-up for the latest color, so this uses your most frequent color.';
+}
+$('guess').textContent=`${best} ●`;
+$('guess').style.color=colors[best];
+$('guessWhy').textContent=`${reason} (${nextCounts[best]||counts[best]} past occurrence(s)). This is only a guess; random rolls have no guaranteed pattern.`;
+}
+save();
+}
+
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{
+hits.push(b.dataset.c);render();
+}));
 $('undo').addEventListener('click',()=>{hits.pop();render()});
-$('clear').addEventListener('click',()=>{if(confirm('Clear all saved color hits?')){hits=[];render()}});
+$('clear').addEventListener('click',()=>{
+if(confirm('Clear all saved color hits?')){hits=[];render()}
+});
 render();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
